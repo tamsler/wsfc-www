@@ -272,7 +272,7 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 47% 28%;
+  object-position: 50% 28%;
   z-index: -1;
 }
 
@@ -458,6 +458,12 @@ main {
     --shade: linear-gradient(90deg, rgb(var(--hero-ink) / 97%), rgb(var(--hero-ink) / 80%) 48%, rgb(var(--hero-ink) / 12%));
   }
   .home-hero h1 { font-size: clamp(4.25rem, 7.2vw, 6.5rem); }
+  .hero-photo {
+    left: auto;
+    width: 80%;
+    object-position: 10% 28%;
+    mask-image: linear-gradient(90deg, transparent, var(--navy) 25%);
+  }
   .home-hero::after {
     background: linear-gradient(90deg, rgb(var(--hero-ink) / 97%), rgb(var(--hero-ink) / 83%) 25%, rgb(var(--hero-ink) / 38%) 52%, transparent 79%),
       linear-gradient(0deg, rgb(var(--hero-ink) / 47%), transparent 58%);

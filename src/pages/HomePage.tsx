@@ -34,7 +34,7 @@ export default function HomePage() {
       />
 
       <section className="hero home-hero" aria-labelledby="hero-title">
-        <img className="hero-photo" src="/walkout.webp" alt="" fetchPriority="high" />
+        <img className="hero-photo" src="/home-huddle.webp" alt="" fetchPriority="high" />
         <div className="wrap">
           <p className="hero-eyebrow">West Sacramento Futbol Club</p>
           <h1 id="hero-title">

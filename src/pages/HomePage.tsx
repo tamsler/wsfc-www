@@ -34,7 +34,7 @@ export default function HomePage() {
       />
 
       <section className="hero home-hero" aria-labelledby="hero-title">
-        <img className="hero-photo" src="/boys-huddle.webp" alt="Boys in red West Sac uniforms huddle on the field" fetchPriority="high" />
+        <img className="hero-photo" src="/girls-huddle.webp" alt="Girls in red West Sac uniforms link arms in a team huddle" fetchPriority="high" />
         <div className="wrap">
           <p className="hero-eyebrow">West Sacramento Futbol Club</p>
           <h1 id="hero-title">
@@ -76,7 +76,7 @@ export default function HomePage() {
 
       <section className="wrap club-story" aria-labelledby="why-heading">
         <div className="story-photo">
-          <img src="/girls-huddle.webp" alt="Girls in red West Sac uniforms link arms in a team huddle" width="1200" height="800" loading="lazy" />
+          <img src="/boys-action.webp" alt="A boy in a red West Sac uniform dribbles past a defender" width="1200" height="675" loading="lazy" />
         </div>
         <div>
           <h2 className="section-heading" id="why-heading">Why Families Choose WSFC</h2>

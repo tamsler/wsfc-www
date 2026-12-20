@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
 const primaryItems = [
@@ -35,16 +35,6 @@ type SiteLayoutProps = {
 
 export default function SiteLayout({ children }: SiteLayoutProps) {
   const { pathname } = useLocation();
-  const [theme, setTheme] = useState<"light" | "dark">(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") return saved;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  });
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("theme", theme);
-  }, [theme]);
 
   return (
     <>
@@ -60,21 +50,10 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
               </NavLink>
             ))}
           </nav>
-          <div className="header-actions">
-            <button
-              className="theme-toggle"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            >
-              <span aria-hidden="true" className="material-symbols-outlined">
-                {theme === "dark" ? "light_mode" : "dark_mode"}
-              </span>
-            </button>
-            <a className="btn-solid" href="mailto:info@westsacramentofc.org" aria-label="Contact Us">
-              <span className="contact-label">Contact Us</span>
-              <span aria-hidden="true" className="material-symbols-outlined">mail</span>
-            </a>
-          </div>
+          <a className="btn-solid" href="mailto:info@westsacramentofc.org" aria-label="Contact Us">
+            <span className="contact-label">Contact Us</span>
+            <span aria-hidden="true" className="material-symbols-outlined">mail</span>
+          </a>
         </div>
       </header>
 

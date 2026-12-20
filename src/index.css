@@ -1,11 +1,8 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme inline {
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
-  --color-secondary-container: var(--secondary);
   --color-surface: var(--surface);
   --color-surface-lowest: var(--paper);
   --color-surface-low: var(--paper);
@@ -24,6 +21,7 @@
 }
 
 :root {
+  color-scheme: only light;
   --navy: #081934;
   --hero-ink: 4 16 38;
   --footer-text: #c8d4e9;
@@ -46,19 +44,6 @@
   --header: 4.25rem;
   --tabs: calc(4rem + env(safe-area-inset-bottom));
   --radius: 0.75rem;
-}
-
-.dark {
-  color-scheme: dark;
-  --primary: #ff7882;
-  --secondary: #91b8ff;
-  --surface: #091428;
-  --paper: #11213b;
-  --ink: #f5f8ff;
-  --muted: #bdcbe0;
-  --line: #30415c;
-  --tint: #1a345b;
-  --rose: #472231;
 }
 
 @layer base {
@@ -120,7 +105,7 @@ main {
   box-shadow: 0 1px var(--line);
 }
 
-.header-row, .club-mark, .header-actions, .footer-row, .site-footer nav {
+.header-row, .club-mark, .footer-row, .site-footer nav {
   display: flex;
   align-items: center;
 }
@@ -146,18 +131,7 @@ main {
   color: var(--primary);
 }
 
-.header-actions { gap: clamp(0.25rem, 1vw, 1rem); }
 .desktop-nav, .contact-label { display: none; }
-
-.theme-toggle {
-  width: 2.75rem;
-  height: 2.75rem;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-}
-
-.theme-toggle:hover { background: var(--tint); }
 
 .nav-link {
   display: flex;
@@ -249,7 +223,7 @@ main {
 }
 
 .btn-hero-ghost:hover { background: var(--white); color: var(--navy); }
-.header-actions .btn-solid { padding: 0.65rem; min-height: 2.75rem; min-width: 2.75rem; }
+.site-header .btn-solid { padding: 0.65rem; min-height: 2.75rem; min-width: 2.75rem; }
 
 /* Hero */
 .hero {
@@ -444,8 +418,8 @@ main {
 
 @media (min-width: 480px) {
   .contact-label { display: inline; }
-  .header-actions .btn-solid { padding-inline: 1rem; font-size: 0.875rem; }
-  .header-actions .material-symbols-outlined { font-size: 1.2rem; }
+  .site-header .btn-solid { padding-inline: 1rem; font-size: 0.875rem; }
+  .site-header .material-symbols-outlined { font-size: 1.2rem; }
 }
 
 @media (min-width: 768px) {

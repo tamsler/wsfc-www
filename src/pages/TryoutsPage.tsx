@@ -10,7 +10,7 @@ const sessions = [
     label: "Session One",
     title: "U09 – U14",
     chip: "YOUTH",
-    chipClass: "bg-secondary/10 text-secondary dark:bg-secondary/20 dark:text-secondary-container",
+    chipClass: "bg-secondary/10 text-secondary",
     dates: "MAY 12 – 14, 2026",
     time: "5:30 PM – 8:00 PM",
   },
@@ -18,7 +18,7 @@ const sessions = [
     label: "Session Two",
     title: "U15 – U19",
     chip: "SENIOR",
-    chipClass: "bg-primary-fixed text-on-primary-fixed-variant dark:bg-primary/20 dark:text-primary",
+    chipClass: "bg-primary-fixed text-on-primary-fixed-variant",
     dates: "MAY 19 – 21, 2026",
     time: "5:30 PM – 8:00 PM",
   },
@@ -136,7 +136,7 @@ export default function TryoutsPage() {
                 <div className="flex items-center gap-2 mb-3">
                   <span className="material-symbols-outlined text-secondary text-[1.1rem]">sports_soccer</span>
                   <span className="font-display font-bold text-lg">U9 – U12</span>
-                  <span className="ml-auto text-[0.65rem] font-bold tracking-[0.08em] uppercase bg-secondary/10 text-secondary dark:bg-secondary/20 dark:text-secondary-container px-2 py-0.5 rounded-full">Girls &amp; Boys</span>
+                  <span className="ml-auto text-[0.65rem] font-bold tracking-[0.08em] uppercase bg-secondary/10 text-secondary px-2 py-0.5 rounded-full">Girls &amp; Boys</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div className="bg-surface-low rounded-xl p-3">
@@ -160,7 +160,7 @@ export default function TryoutsPage() {
                 <div className="flex items-center gap-2 mb-3">
                   <span className="material-symbols-outlined text-secondary text-[1.1rem]">sports_soccer</span>
                   <span className="font-display font-bold text-lg">U13 – U14</span>
-                  <span className="ml-auto text-[0.65rem] font-bold tracking-[0.08em] uppercase bg-secondary/10 text-secondary dark:bg-secondary/20 dark:text-secondary-container px-2 py-0.5 rounded-full">Girls &amp; Boys</span>
+                  <span className="ml-auto text-[0.65rem] font-bold tracking-[0.08em] uppercase bg-secondary/10 text-secondary px-2 py-0.5 rounded-full">Girls &amp; Boys</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div className="bg-surface-low rounded-xl p-3">
@@ -184,7 +184,7 @@ export default function TryoutsPage() {
                 <div className="flex items-center gap-2 mb-3">
                   <span className="material-symbols-outlined text-secondary text-[1.1rem]">sports_soccer</span>
                   <span className="font-display font-bold text-lg">U15 – U19</span>
-                  <span className="ml-auto text-[0.65rem] font-bold tracking-[0.08em] uppercase bg-secondary/10 text-secondary dark:bg-secondary/20 dark:text-secondary-container px-2 py-0.5 rounded-full">Girls</span>
+                  <span className="ml-auto text-[0.65rem] font-bold tracking-[0.08em] uppercase bg-secondary/10 text-secondary px-2 py-0.5 rounded-full">Girls</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div className="bg-surface-low rounded-xl p-3">
@@ -208,7 +208,7 @@ export default function TryoutsPage() {
                 <div className="flex items-center gap-2 mb-3">
                   <span className="material-symbols-outlined text-secondary text-[1.1rem]">sports_soccer</span>
                   <span className="font-display font-bold text-lg">U15 – U19</span>
-                  <span className="ml-auto text-[0.65rem] font-bold tracking-[0.08em] uppercase bg-secondary/10 text-secondary dark:bg-secondary/20 dark:text-secondary-container px-2 py-0.5 rounded-full">Boys</span>
+                  <span className="ml-auto text-[0.65rem] font-bold tracking-[0.08em] uppercase bg-secondary/10 text-secondary px-2 py-0.5 rounded-full">Boys</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div className="bg-surface-low rounded-xl p-3">

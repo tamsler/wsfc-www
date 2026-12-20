@@ -19,25 +19,25 @@ export default function DriveEmbedPage({
   return (
     <>
       <PageMeta title={title} description={description} />
-      <PageHero title={title} description={description} />
-      <section className="page-section" aria-label={`${title} document`}>
-        <div className="flex flex-wrap justify-between items-center gap-4 mb-5">
-          <p className="text-on-surface-variant">
+      <div className="document-page">
+        <PageHero title={title} description={description} />
+        <div className="page-width document-actions">
+          <p>
             If the preview does not load, open the document in a new tab.
           </p>
           <a className="btn-surface" href={viewUrl} target="_blank" rel="noopener noreferrer">
-            Open Document in New Tab
+            <span>Open <span className="max-[960px]:sr-only">Document in New Tab</span></span>
             <span className="material-symbols-outlined" aria-hidden="true">open_in_new</span>
           </a>
         </div>
         <iframe
           src={previewUrl}
           title={`${title} document preview`}
-          className="panel w-full min-h-[72vh]"
+          className="page-width panel"
           loading="lazy"
           allow="autoplay"
         />
-      </section>
+      </div>
     </>
   );
 }

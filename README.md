@@ -32,6 +32,11 @@ Legacy compatibility redirect:
 Page content is defined directly in TypeScript page components under `src/pages/`.
 Structured data such as coach rosters and board members live in `src/data/`.
 
+The homepage links directly to coaches, fees, fields, and the current tryout
+status. Keep `showDetails` in `src/pages/TryoutsPage.tsx` off when registration
+is closed. The homepage photos (`public/huddle.webp` and `public/match.webp`)
+are AI-generated illustrations, not photographs of club members.
+
 Code of Conduct and Fields are rendered as embedded Google Drive documents
 (configured in `src/data/driveDocs.ts`) with a fallback link that opens each
 document in a new tab.

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import PageHero from "../components/PageHero";
 import PageMeta from "../components/PageMeta";
 
 // Keep this content in code for next year, but toggle showDetails to false to hide it
@@ -54,67 +55,43 @@ export default function TryoutsPage() {
         description="2026 West Sacramento FC tryout dates, session details, and preparation guide for boys and girls U09–U19."
       />
 
-      {/* Hero */}
-      <section className="hero animate-fade-in-up" aria-labelledby="tryouts-title">
-        <div className="max-w-[680px] md:max-w-[900px] mx-auto px-5 w-full">
-          <p className="hero-eyebrow text-white/85 tracking-[0.15em] font-extrabold">West Sacramento Futbol Club</p>
-          <h1 id="tryouts-title">
-            Join
-            <br />
-            Our Club.
-          </h1>
-          <p>
-            {showDetails 
-              ? "Girls and boys from U09 through U19. Two tryout windows — register early and come prepared to compete."
-              : "Competitive soccer program for boys and girls U09 through U19. Follow our coaching roster and team details for the active season."
-            }
-          </p>
+      <PageHero
+        title="Join Our Club"
+        description={showDetails
+          ? "Girls and boys from U09 through U19. Two tryout windows — register early and come prepared to compete."
+          : "Competitive soccer program for boys and girls U09 through U19. Follow our coaching roster and team details for the active season."
+        }
+      >
+        {showDetails && (
           <div className="hero-actions">
-            {showDetails ? (
-              <>
-                <a
-                  className="btn-hero-primary"
-                  href="https://westsaccompsoccer.byga.net/tryouts/460xkgbu42/signup"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  2026 Tryouts Registration
-                </a>
-                <a className="btn-hero-ghost" href="mailto:doc@westsacramentofc.org">
-                  Questions? Email Us
-                </a>
-              </>
-            ) : (
-              <a className="btn-hero-primary" href="mailto:doc@westsacramentofc.org">
-                Questions? Email Us
-              </a>
-            )}
+            <a
+              className="btn-hero-primary"
+              href="https://westsaccompsoccer.byga.net/tryouts/460xkgbu42/signup"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              2026 Tryouts Registration
+            </a>
+            <a className="btn-hero-ghost" href="mailto:doc@westsacramentofc.org">
+              Questions? Email Us
+            </a>
           </div>
-        </div>
-      </section>
+        )}
+      </PageHero>
 
       {/* Tryouts status section */}
       {!showDetails && (
-        <section aria-label="Tryouts status" className="max-w-[680px] md:max-w-[900px] mx-auto px-5 w-full animate-fade-in-up animation-delay-100">
-          <div className="bg-surface-lowest rounded-2xl p-6 border border-outline-variant/60 text-center grid gap-4 max-w-xl mx-auto shadow-sm card-interactive">
-            <div className="w-12 h-12 bg-primary/8 dark:bg-primary/20 rounded-full flex items-center justify-center mx-auto text-primary text-[1.5rem]">
-              <span className="material-symbols-outlined">check_circle</span>
-            </div>
-            <div>
-              <h3 className="m-0 font-display font-bold text-xl uppercase tracking-tight text-on-surface">Tryouts Concluded</h3>
-              <p className="m-0 mt-2 text-[0.875rem] text-on-surface-variant leading-relaxed">
-                Tryouts for the 2026/2027 competitive season have concluded. Thank you to all the players and families who participated!
-              </p>
-              <p className="m-0 mt-2 text-[0.825rem] text-on-surface-variant/80 italic leading-relaxed">
-                If you have questions about coach contacts, late placements, or team availability, please reach out to our Director of Coaching.
-              </p>
-            </div>
-            <div className="mt-1">
-              <a className="btn-solid inline-flex" href="mailto:doc@westsacramentofc.org">
-                Email Director of Coaching
-              </a>
-            </div>
-          </div>
+        <section aria-label="Tryouts status" className="page-section">
+          <h2 className="section-heading">Tryouts Concluded</h2>
+          <p className="max-w-prose leading-relaxed">
+            Tryouts for the 2026/2027 competitive season have concluded. Thank you to all the players and families who participated!
+          </p>
+          <p className="mt-3 max-w-prose text-on-surface-variant leading-relaxed">
+            If you have questions about coach contacts, late placements, or team availability, please reach out to our Director of Coaching.
+          </p>
+          <a className="btn-solid mt-5" href="mailto:doc@westsacramentofc.org">
+            Email Director of Coaching
+          </a>
         </section>
       )}
 
@@ -122,7 +99,7 @@ export default function TryoutsPage() {
       {showDetails && (
         <>
           {/* Session cards */}
-          <section aria-label="Tryout sessions" className="max-w-[680px] md:max-w-[900px] mx-auto px-5 w-full animate-fade-in-up animation-delay-100">
+          <section aria-label="Tryout sessions" className="page-section">
             <h3 className="section-heading">Tryout Windows</h3>
             <div className="grid gap-4 sm:grid-cols-2">
               {sessions.map((s) => (
@@ -150,7 +127,7 @@ export default function TryoutsPage() {
           </section>
 
           {/* Schedule */}
-          <section aria-label="Tryout schedule" className="max-w-[680px] md:max-w-[900px] mx-auto px-5 w-full animate-fade-in-up animation-delay-200">
+          <section aria-label="Tryout schedule" className="page-section">
             <h3 className="section-heading">Schedule</h3>
             {/* Mobile: stacked cards */}
             <div className="grid gap-3 sm:hidden">
@@ -342,22 +319,20 @@ export default function TryoutsPage() {
     )}
 
       {/* Location */}
-      <section aria-label="Tryout location" className="max-w-[680px] md:max-w-[900px] mx-auto px-5 w-full animate-fade-in-up">
-        <h3 className="section-heading">Location</h3>
-        <div className="bg-surface-lowest rounded-2xl p-5 flex items-center gap-4 card-interactive">
-          <div className="w-12 h-12 bg-primary/8 rounded-xl flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-primary text-[1.3rem]">location_on</span>
-          </div>
+      <section aria-label="Tryout location" className="page-section">
+        <h2 className="section-heading">Location</h2>
+        <div className="panel p-5 flex items-center gap-4">
+          <span className="material-symbols-outlined text-secondary" aria-hidden="true">location_on</span>
           <div>
-            <h4 className="m-0 mb-1 font-display font-bold text-[0.875rem] tracking-[0.02em] uppercase">Summerfield Park</h4>
-            <p className="m-0 text-[0.8rem] text-on-surface-variant uppercase tracking-[0.05em] font-medium">2950 Linden Rd, West Sacramento, CA 95691</p>
+            <h3 className="mb-1 font-bold">Summerfield Park</h3>
+            <p className="text-on-surface-variant">2950 Linden Rd, West Sacramento, CA 95691</p>
           </div>
         </div>
       </section>
 
       {/* Preparation (Hidden when tryouts are done, kept in code) */}
       {showDetails && (
-        <section aria-label="Tryout preparation" className="max-w-[680px] md:max-w-[900px] mx-auto px-5 w-full animate-fade-in-up">
+        <section aria-label="Tryout preparation" className="page-section">
           <div className="bg-surface-low rounded-2xl p-5 md:p-7 border border-outline-variant/60">
             <h3 className="section-heading">Preparation</h3>
             <div className="grid gap-5 mt-4">
@@ -378,19 +353,9 @@ export default function TryoutsPage() {
       )}
 
       {/* Coaching staff link */}
-      <section aria-label="Coaching staff" className="max-w-[680px] md:max-w-[900px] mx-auto px-5 w-full animate-fade-in-up pb-4">
-        <h3 className="section-heading">Coaching Staff</h3>
-        <div className="bg-surface-lowest rounded-2xl p-5 flex items-center gap-4 card-interactive">
-          <div className="w-12 h-12 bg-primary/8 rounded-xl flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-primary text-[1.3rem]">groups</span>
-          </div>
-          <div>
-            <h4 className="m-0 mb-1 font-display font-bold text-[0.875rem] tracking-[0.02em] uppercase">Meet the Coaches</h4>
-            <p className="m-0 text-[0.8rem] text-on-surface-variant uppercase tracking-[0.05em] font-semibold">
-              <Link to="/coaches" className="hover:underline">View the full 2026/2027 coaching roster →</Link>
-            </p>
-          </div>
-        </div>
+      <section aria-label="Coaching staff" className="page-section">
+        <h2 className="section-heading">Meet the Coaches</h2>
+        <Link to="/coaches" className="font-semibold hover:underline">View the full 2026/2027 coaching roster →</Link>
       </section>
     </>
   );

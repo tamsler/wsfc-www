@@ -1,7 +1,11 @@
-
+import { Link } from "react-router-dom";
 import PageMeta from "../components/PageMeta";
 
-
+const quickLinks = [
+  { to: "/coaches", icon: "groups", title: "Coaching Staff", detail: "Find your team's coach" },
+  { to: "/fees", icon: "payments", title: "Program Fees", detail: "View payment plans" },
+  { to: "/fields", icon: "location_on", title: "Field Locations", detail: "Find your field" },
+];
 
 const whyItems = [
   {
@@ -29,61 +33,73 @@ export default function HomePage() {
         description="West Sacramento Futbol Club competitive program overview, coaching roster, fees, and club information."
       />
 
-      {/* Hero */}
-      <section className="hero animate-fade-in-up" aria-labelledby="hero-title">
-        <div className="max-w-[680px] md:max-w-[900px] mx-auto px-5 w-full">
-          <p className="hero-eyebrow text-white/85 tracking-[0.15em] font-extrabold">West Sacramento Futbol Club</p>
+      <section className="hero home-hero" aria-labelledby="hero-title">
+        <img className="hero-photo" src="/huddle.webp" alt="" fetchPriority="high" />
+        <div className="wrap">
+          <p className="hero-eyebrow">West Sacramento Futbol Club</p>
           <h1 id="hero-title">
-            Develop.
-            <br />
-            Compete.
-            <br />
-            Represent.
+            Develop.<br />
+            Compete.<br />
+            <span>Represent.</span>
           </h1>
           <p>
             Join one of the region&apos;s most community-driven competitive
             soccer programs for boys and girls U09 through U19.
           </p>
-
           <div className="hero-actions">
             <a className="btn-hero-primary" href="mailto:doc@westsacramentofc.org">
               Join the Club
+              <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
             </a>
+            <Link className="btn-hero-ghost" to="/tryouts">
+              <span className="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+              Tryout Info
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Why WSFC */}
-      <section aria-label="Why choose West Sacramento FC" className="max-w-[680px] md:max-w-[900px] mx-auto px-5 w-full animate-fade-in-up animation-delay-100">
-        <h3 className="section-heading">Why Families Choose WSFC</h3>
-        <div className="grid gap-[0.65rem] grid-cols-[repeat(auto-fill,minmax(200px,1fr))]">
+      <nav className="quick-links" aria-label="Club quick links">
+        <div className="wrap">
+          {quickLinks.map((item) => (
+            <Link key={item.to} to={item.to}>
+              <span className="material-symbols-outlined quick-icon" aria-hidden="true">{item.icon}</span>
+              <span>
+                <strong>{item.title}</strong>
+                {item.detail}
+              </span>
+              <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </Link>
+          ))}
+        </div>
+      </nav>
+
+      <section className="wrap club-story" aria-labelledby="why-heading">
+        <div className="story-photo">
+          <img src="/match.webp" alt="A player in blue dribbles past a defender" loading="lazy" />
+        </div>
+        <div>
+          <h2 className="section-heading" id="why-heading">Why Families Choose WSFC</h2>
           {whyItems.map((item) => (
-            <div key={item.title} className="bg-surface-low rounded-2xl p-4 text-on-surface flex flex-col gap-2.5 transition-colors card-interactive">
-              <div className="w-9 h-9 bg-primary/8 rounded-xl flex items-center justify-center text-primary text-[1.1rem]">
-                <span className="material-symbols-outlined">{item.icon}</span>
-              </div>
+            <div key={item.title} className="story-item">
+              <span className="material-symbols-outlined" aria-hidden="true">{item.icon}</span>
               <div>
-                <p className="m-0 mb-1 font-bold text-[0.85rem]">
-                  {item.title}
-                </p>
-                <p className="m-0 text-[0.8rem] text-on-surface-variant leading-relaxed">
-                  {item.body}
-                </p>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
               </div>
             </div>
           ))}
+          <Link to="/about" className="story-link">
+            About our club
+            <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </Link>
         </div>
       </section>
 
-
-
-      {/* Affiliates */}
-      <section aria-label="League affiliations" className="max-w-[680px] md:max-w-[900px] mx-auto px-5 w-full animate-fade-in-up animation-delay-300 pb-4">
-        <h3 className="section-heading">Affiliations</h3>
-        <div className="flex items-center justify-center gap-8 flex-wrap">
-          <img src="/us-club-soccer.webp" alt="US Club Soccer" className="h-[4.5rem] w-auto block opacity-80 hover:opacity-100 transition-opacity duration-200 dark:brightness-110" loading="lazy" />
-          <img src="/norcal.webp" alt="NorCal Premier Soccer" className="h-[4.5rem] w-auto block opacity-80 hover:opacity-100 transition-opacity duration-200 dark:brightness-110" loading="lazy" />
-        </div>
+      <section className="affiliations" aria-label="League affiliations">
+        <h2>Affiliations</h2>
+        <img src="/us-club-soccer.webp" alt="US Club Soccer" loading="lazy" />
+        <img src="/norcal.webp" alt="NorCal Premier Soccer" loading="lazy" />
       </section>
     </>
   );

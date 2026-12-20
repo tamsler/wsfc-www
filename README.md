@@ -34,7 +34,7 @@ Structured data such as coach rosters and board members live in `src/data/`.
 
 The homepage links directly to coaches, fees, fields, and the current tryout
 status. Keep `showDetails` in `src/pages/TryoutsPage.tsx` off when registration
-is closed. The homepage photos (`public/home-huddle.webp` and `public/match.webp`)
+is closed. The homepage photos (`public/boys-huddle.webp` and `public/girls-huddle.webp`)
 are AI-generated illustrations, not photographs of club members.
 
 Code of Conduct and Fields are rendered as embedded Google Drive documents

@@ -260,26 +260,23 @@ main {
 }
 
 .home-hero {
+  --photo-height: min(66.67vw, 23rem);
   position: relative;
   isolation: isolate;
   background: var(--navy);
-  padding-block: clamp(3rem, 5vw, 5rem);
+  padding-block: calc(var(--photo-height) * 0.8) 2rem;
 }
 
-.hero-photo, .home-hero::after {
+.hero-photo {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
   width: 100%;
-  height: 100%;
+  height: var(--photo-height);
   object-fit: cover;
-  object-position: 50% 28%;
+  object-position: 50% 10%;
+  mask-image: linear-gradient(var(--navy) 46%, transparent);
   z-index: -1;
-}
-
-.home-hero::after {
-  content: "";
-  background: linear-gradient(90deg, rgb(var(--hero-ink) / 88%), rgb(var(--hero-ink) / 22%)),
-    linear-gradient(0deg, rgb(var(--hero-ink) / 95%), transparent 78%);
 }
 
 .hero-eyebrow {
@@ -307,7 +304,7 @@ main {
 }
 
 .home-hero h1 {
-  font-size: clamp(2.8rem, 14.5vw, 6.5rem);
+  font-size: clamp(2.8rem, 14.5vw, 4.25rem);
   line-height: 1.02;
   transform: skewX(-6deg);
   transform-origin: left bottom;
@@ -457,25 +454,23 @@ main {
   .hero {
     --shade: linear-gradient(90deg, rgb(var(--hero-ink) / 97%), rgb(var(--hero-ink) / 80%) 48%, rgb(var(--hero-ink) / 12%));
   }
+  .home-hero {
+    --photo-height: 100%;
+    padding-block: clamp(3rem, 5vw, 5rem);
+  }
   .home-hero h1 { font-size: clamp(4.25rem, 7.2vw, 6.5rem); }
   .hero-photo {
-    left: auto;
-    width: 80%;
-    object-position: 10% 28%;
-    mask-image: linear-gradient(90deg, transparent, var(--navy) 25%);
+    width: 68%;
+    mask-image: linear-gradient(90deg, transparent, var(--navy) 44%);
   }
-  .home-hero::after {
-    background: linear-gradient(90deg, rgb(var(--hero-ink) / 97%), rgb(var(--hero-ink) / 83%) 25%, rgb(var(--hero-ink) / 38%) 52%, transparent 79%),
-      linear-gradient(0deg, rgb(var(--hero-ink) / 47%), transparent 58%);
-  }
+  .home-hero p:not(.hero-eyebrow) { max-width: min(46ch, 39vw); }
 
   .quick-links .wrap { grid-template-columns: repeat(3, 1fr); padding-block: 2rem; }
   .quick-links a { padding-block: 0.4rem; }
   .quick-links a:not(:last-child) { padding-right: min(2.5vw, 2.5rem); }
   .quick-links a + a { padding-left: min(2.5vw, 2.5rem); border-top: none; border-left: 1px solid var(--line); }
   .club-story { grid-template-columns: 1fr 1fr; }
-  .story-photo { align-self: stretch; }
-  .story-photo img { position: absolute; height: 100%; object-fit: cover; }
+  .story-photo img { aspect-ratio: 4 / 3; object-fit: cover; }
 }
 
 @media (min-width: 960px) {

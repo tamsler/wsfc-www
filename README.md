@@ -32,8 +32,8 @@ Legacy compatibility redirect:
 Page content is defined directly in TypeScript page components under `src/pages/`.
 Structured data such as coach rosters and board members live in `src/data/`.
 
-The homepage links directly to coaches, fees, fields, and the current tryout
-status. Keep `showDetails` in `src/pages/TryoutsPage.tsx` off when registration
+The header menu and footer link to all club pages, including coaches, fees,
+fields and tryouts. Keep `showDetails` in `src/pages/TryoutsPage.tsx` off when registration
 is closed. The homepage photos (`public/girls-huddle.webp` and `public/boys-action.webp`)
 are AI-generated illustrations, not photographs of club members.
 

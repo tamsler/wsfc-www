@@ -26,7 +26,7 @@ export default function AboutPage() {
             <h2 className="section-heading">{title}</h2>
             <dl className="panel divide-y divide-outline-variant">
               {members.map((member) => (
-                <div key={member.role} className="px-5 py-4">
+                <div key={member.role} className="py-4">
                   <dt className="text-sm text-on-surface-variant">{member.role}</dt>
                   <dd className="font-bold mt-1">{member.name}</dd>
                 </div>

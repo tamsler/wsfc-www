@@ -21,6 +21,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution workflow, TypeScript con
 - /coaches
 - /code-of-conduct
 - /about
+- /agm
 - /fields
 
 Legacy compatibility redirect:

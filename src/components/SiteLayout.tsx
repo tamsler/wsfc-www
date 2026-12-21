@@ -5,6 +5,7 @@ const clubLinks = [
   { to: "/", label: "Home" },
   { to: "/about", label: "Our Club" },
   { to: "/coaches", label: "Coaches" },
+  { to: "/agm", label: "AGM", footerLabel: "AGM & Election" },
 ];
 
 const familyLinks = [
@@ -79,7 +80,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
             <nav aria-label="Club">
               <h2>Club</h2>
               {clubLinks.map((item) => (
-                <Link key={item.to} to={item.to}>{item.label}</Link>
+                <Link key={item.to} to={item.to}>{item.footerLabel ?? item.label}</Link>
               ))}
             </nav>
             <nav aria-label="For families">

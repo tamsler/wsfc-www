@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import SiteLayout from "./components/SiteLayout";
 import AboutPage from "./pages/AboutPage";
+import AgmPage from "./pages/AgmPage";
 import CoachesPage from "./pages/CoachesPage";
 import CodeOfConductPage from "./pages/CodeOfConductPage";
 import FeesPage from "./pages/FeesPage";
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="/coaches" element={<CoachesPage />} />
         <Route path="/code-of-conduct" element={<CodeOfConductPage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/agm" element={<AgmPage />} />
         <Route path="/fields" element={<FieldsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

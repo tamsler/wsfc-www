@@ -479,7 +479,7 @@ main {
   .footer-columns > :is(.club-mark, div) { grid-column: auto; }
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1080px) {
   .menu-toggle, #site-menu { display: none; }
   .desktop-nav { display: flex; height: 100%; gap: clamp(1rem, 2vw, 2rem); }
   .desktop-nav .nav-link { position: relative; font-size: clamp(0.72rem, 1vw, 0.875rem); }

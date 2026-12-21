@@ -34,6 +34,7 @@ Thanks for contributing to the West Sacramento Futbol Club website.
   - `/coaches`
   - `/code-of-conduct`
   - `/about`
+  - `/agm`
   - `/fields`
 
 ## Pull Request Checklist

@@ -27,7 +27,7 @@ export const pageMeta: Partial<Record<string, MetaEntry>> = {
   },
   "/tryouts": {
     title: `Tryouts | ${SITE_NAME}`,
-    description: "West Sacramento FC tryout dates and registration for the 2027/2028 season, for boys and girls U8 through U19.",
+    description: "West Sacramento FC tryout dates and registration for the 2027/2028 season, for boys and girls U9 through U19.",
   },
   "/fees": {
     title: `Fees | ${SITE_NAME}`,

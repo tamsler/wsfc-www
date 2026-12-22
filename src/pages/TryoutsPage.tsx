@@ -12,7 +12,7 @@ const showSchedule = false;
 
 const sessions = [
   {
-    ages: "U8 – U14",
+    ages: "U9 – U14",
     dates: "May 11 – 13, 2027",
     time: "Times announced two weeks before tryouts",
   },
@@ -59,7 +59,7 @@ export default function TryoutsPage() {
       <PageHero
         title="Join Our Club"
         description={showDetails
-          ? "Girls and boys from U8 through U19. Two tryout windows for the 2027/2028 season — register early and come prepared to compete."
+          ? "Girls and boys from U9 through U19. Two tryout windows for the 2027/2028 season — register early and come prepared to compete."
           : "Competitive soccer program for boys and girls U9 through U19. Follow our coaching roster and team details for the active season."
         }
       >

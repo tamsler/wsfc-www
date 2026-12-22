@@ -26,7 +26,8 @@ Thanks for contributing to the West Sacramento Futbol Club website.
 
 ## Content and Routing
 
-- Markdown page content lives in `src/content`
+- Page content lives in the components under `src/pages`
+- Coaches, board members and Google Drive document IDs live in `src/data`
 - Keep route structure aligned with:
   - `/`
   - `/tryouts`

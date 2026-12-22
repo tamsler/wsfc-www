@@ -3,6 +3,7 @@
 Modern React website for the West Sacramento Futbol Club Competitive Program.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution workflow, TypeScript conventions, and PR quality checks.
+Coding agents start with [AGENTS.md](AGENTS.md).
 
 ## Stack
 
@@ -10,8 +11,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution workflow, TypeScript con
 - TypeScript
 - Tailwind CSS with custom design tokens
 - React Router for routing
-- Cloudflare Pages static hosting
+- Cloudflare Workers static assets for hosting
 - GitHub as source-control and deployment origin
+
+The site supports current evergreen browsers (Chrome, Edge, Firefox and Safari).
 
 ## Routes
 
@@ -60,21 +63,40 @@ document in a new tab.
 
 	npm run preview
 
-## Cloudflare Pages Deployment (GitHub)
+## Deployment
 
-1. Push this repository to GitHub.
-2. In Cloudflare Pages, create a new project and connect the GitHub repository.
-3. Use the following build settings:
+The site runs on Cloudflare Workers static assets, with one Worker per
+environment:
 
-- Framework preset: Vite
-- Build command: npm run build
-- Build output directory: dist
+| Environment | Branch | Worker | Manual deploy |
+|---|---|---|---|
+| Development | `develop` | `wsfc-www-develop` | `npm run deploy:dev` |
+| Production | `main` | `wsfc-www` | `npm run deploy:prod` |
 
-4. Confirm SPA fallback support:
+### Automatic
 
-- public/_redirects contains: /* /index.html 200
+Cloudflare Workers Builds deploys each branch when it is pushed to GitHub. The
+build and deploy commands are set on each Worker in Cloudflare:
 
-5. Configure custom domain in Cloudflare Pages and update DNS records as prompted.
+| Worker | Build command | Deploy command |
+|---|---|---|
+| `wsfc-www-develop` | `npm run build` | `npx cf deploy dist --mode dev` |
+| `wsfc-www` | `npm run build` | `npx wrangler deploy` |
+
+Production and preview builds still read `wrangler.toml`. Its `name` value
+differs between `develop` and `main`, so keep each branch's own value when
+merging. Delete the file once those builds use `cf` too.
+
+### Manual
+
+The deploy scripts build the site and publish it with the Cloudflare CLI, `cf`,
+which reads `cloudflare.config.ts`. Sign in once with `npx cf auth login`.
+
+To check a deployment without publishing it, add `-- --dry-run`:
+
+	npm run deploy:dev -- --dry-run
+
+Production's custom domains are managed in the Cloudflare dashboard.
 
 ## Accessibility and SEO Baseline
 

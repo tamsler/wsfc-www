@@ -83,15 +83,14 @@ environment:
 Cloudflare Workers Builds deploys each branch when it is pushed to GitHub. The
 build and deploy commands are set on each Worker in Cloudflare:
 
-| Worker | Build command | Deploy command |
-|---|---|---|
-| `wsfc-www-develop` | `npm run build` | `npx cf deploy dist --mode dev` |
-| `wsfc-www` | `npm run build` | `npx wrangler deploy` |
+| Worker | Build command | Deploy command | Preview command |
+|---|---|---|---|
+| `wsfc-www-develop` | `npm run build` | `npx cf deploy dist --mode dev` | `npx cf workers versions create dist --mode dev` |
+| `wsfc-www` | `npm run build` | `npx cf deploy dist --mode prod` | `npx cf workers versions create dist --mode prod` |
 
-Production and preview builds still read `wrangler.toml`. Its `name` value
-differs between `develop` and `main`, so keep each branch's own value when
-merging. To move them to `cf` and delete the file, follow the
-[production cutover playbook](docs/production-cf-cutover.md).
+Pushing any other branch uploads a preview without changing either site. To
+publish or roll back production, follow the
+[production playbook](docs/production-release.md).
 
 ### Manual
 

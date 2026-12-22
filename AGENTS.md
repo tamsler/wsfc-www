@@ -50,15 +50,12 @@ site and select the Worker with `--mode`, as set in `cloudflare.config.ts`.
 - Run `npm run lint` first.
 - To check a deployment without publishing it, add `-- --dry-run`, for example
   `npm run deploy:dev -- --dry-run`. Run one at a time.
-- Do not run `wrangler deploy`. It ignores `cloudflare.config.ts`, and from
-  `main` it publishes to production.
+- Do not use Wrangler. It ignores `cloudflare.config.ts`.
 - Check sign-in with `npx cf auth whoami`. If signed out, ask the user to run
   `npx cf auth login`.
 
 Pushing to `develop` or `main` also deploys that branch's Worker through
 Cloudflare Workers Builds, so treat a push to `main` as a production deployment.
-`develop` builds use `cf`. `main` builds still run Wrangler and read
-`wrangler.toml`, whose `name` differs between the two branches. Keep each
-branch's own value when merging, and keep the file until `main` builds use `cf`.
+Both use `cf`. Other branches only upload a preview.
 
-To move production to `cf`, follow `docs/production-cf-cutover.md`.
+To publish or roll back production, follow `docs/production-release.md`.

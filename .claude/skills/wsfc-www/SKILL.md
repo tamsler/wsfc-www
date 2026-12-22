@@ -18,7 +18,7 @@ current tokens and classes. This file covers the conventions around them.
 - `src/data/`: page titles, coaches, board members, Google Drive document IDs
 - `src/pages/DriveEmbedPage.tsx`: shared layout for embedded Drive documents
 - `staticHead.ts`: writes one HTML file per route so shared links show its title
-- `wrangler.toml`: serves `index.html` for client-side routes
+- `cloudflare.config.ts`: Worker names, and serving `index.html` for unknown routes
 
 ## Adding a page
 

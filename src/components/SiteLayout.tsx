@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useRef, type ReactNode } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 
 const clubLinks = [
   { to: "/", label: "Home" },
@@ -31,6 +31,14 @@ type SiteLayoutProps = {
 };
 
 export default function SiteLayout({ children }: SiteLayoutProps) {
+  const { pathname } = useLocation();
+  const menuRef = useRef<HTMLElement>(null);
+
+  // Browser Back and Forward change the page without a click inside the menu
+  useEffect(() => {
+    menuRef.current?.hidePopover();
+  }, [pathname]);
+
   const links = (
     <>
       {navItems.map((item) => (
@@ -61,6 +69,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
             Menu <span aria-hidden="true" />
           </button>
           <nav
+            ref={menuRef}
             id="site-menu"
             aria-label="Mobile navigation"
             popover="auto"

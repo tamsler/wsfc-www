@@ -416,7 +416,7 @@ main {
   .document-page {
     display: grid;
     grid-template-columns: 1fr auto;
-    grid-template-rows: auto minmax(12rem, 1fr);
+    grid-template-rows: auto auto minmax(12rem, 1fr);
     height: calc(100dvh - var(--header));
     min-height: min-content;
     background: var(--navy);
@@ -425,9 +425,22 @@ main {
   .document-page .hero { background: none; padding-block: 0; align-self: center; }
   .document-page .hero .page-width { width: auto; margin-inline: var(--gutter) 0.5rem; }
   .document-page .hero h1 { font-size: 1.5rem; margin-block: 0.75rem; }
-  .document-page p { display: none; }
-  .document-actions { width: auto; margin: 0 var(--gutter) 0 0; }
-  .document-actions .btn-surface { color: var(--white); font-size: 0.75rem; gap: 0.4rem; }
+  .document-page .hero p { display: none; }
+  .document-actions { display: contents; }
+  .document-actions p {
+    grid-area: 2 / 1 / auto / -1;
+    margin: 0 var(--gutter) 0.75rem;
+    color: var(--footer-text);
+    font-size: 0.8125rem;
+  }
+  .document-actions .btn-surface {
+    grid-area: 1 / 2;
+    align-self: center;
+    margin-right: var(--gutter);
+    color: var(--white);
+    font-size: 0.75rem;
+    gap: 0.4rem;
+  }
   .document-actions .btn-surface:focus-visible { outline-color: var(--white); }
   .document-page iframe {
     grid-column: 1 / -1;

@@ -1,42 +1,24 @@
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { notFoundMeta, pageMeta, SITE_URL } from "../data/pageMeta";
 
-const SITE_NAME = "West Sacramento Futbol Club";
-const SITE_URL = "https://westsacramentofc.org";
-const DEFAULT_OG_IMAGE = `${SITE_URL}/wsfc.webp`;
+const setContent = (selector: string, content: string) =>
+  document.querySelector(selector)?.setAttribute("content", content);
 
-function setMetaTag(content: string, property: string, attr: "name" | "property" = "name") {
-  const selector = `meta[${attr}="${property}"]`;
-  const tag =
-    document.querySelector(selector) ??
-    document.head.appendChild(document.createElement("meta"));
-  tag.setAttribute(attr, property);
-  tag.setAttribute("content", content);
-}
+// Keeps the title, description and sharing tags current while visitors move
+// between pages. The build writes the first version of each. See staticHead.ts.
+export default function PageMeta() {
+  const { pathname } = useLocation();
+  const path = pathname.replace(/(.)\/$/, "$1");
+  const { title, description } = pageMeta[path] ?? notFoundMeta;
 
-type PageMetaProps = {
-  title: string;
-  description: string;
-};
-
-export default function PageMeta({ title, description }: PageMetaProps) {
   useEffect(() => {
-    const fullTitle = `${title} | ${SITE_NAME}`;
-    document.title = fullTitle;
-
-    setMetaTag(description, "description");
-
-    // OpenGraph
-    setMetaTag(fullTitle, "og:title", "property");
-    setMetaTag(description, "og:description", "property");
-    setMetaTag(DEFAULT_OG_IMAGE, "og:image", "property");
-    setMetaTag("website", "og:type", "property");
-
-    // Twitter Card
-    setMetaTag("summary", "twitter:card");
-    setMetaTag(fullTitle, "twitter:title");
-    setMetaTag(description, "twitter:description");
-    setMetaTag(DEFAULT_OG_IMAGE, "twitter:image");
-  }, [title, description]);
+    document.title = title;
+    setContent('meta[name="description"]', description);
+    setContent('meta[property="og:title"]', title);
+    setContent('meta[property="og:description"]', description);
+    setContent('meta[property="og:url"]', `${SITE_URL}${path}`);
+  }, [title, description, path]);
 
   return null;
 }

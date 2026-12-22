@@ -1,16 +1,12 @@
 import { Link } from "react-router-dom";
-import PageMeta from "../components/PageMeta";
+import Icon from "../components/Icon";
+import { homePhoto } from "../data/homePhoto";
 
 export default function HomePage() {
   return (
     <>
-      <PageMeta
-        title="Home"
-        description="West Sacramento Futbol Club competitive program overview, coaching roster, fees, and club information."
-      />
-
       <section className="hero home-hero" aria-labelledby="hero-title">
-        <img className="hero-photo" src="/girls-huddle.webp" alt="Girls in red West Sac uniforms link arms in a team huddle" fetchPriority="high" />
+        <img className="hero-photo" {...homePhoto} width="1920" height="1080" alt="Girls in red West Sac uniforms link arms in a team huddle" fetchPriority="high" />
         <div className="wrap">
           <p className="hero-eyebrow">West Sacramento, California</p>
           <h1 id="hero-title">
@@ -18,10 +14,10 @@ export default function HomePage() {
             Compete.<br />
             <span>Represent.</span>
           </h1>
-          <p>Competitive youth soccer for girls and boys U09 through U19.</p>
+          <p>Competitive youth soccer for girls and boys U9 through U19.</p>
           <div className="hero-actions">
             <a className="btn-hero-primary" href="mailto:doc@westsacramentofc.org">
-              Join the Club <span aria-hidden="true">→</span>
+              Ask About Joining <Icon name="mail" />
             </a>
             <Link className="btn-hero-ghost" to="/tryouts">
               Tryout Info
@@ -32,7 +28,7 @@ export default function HomePage() {
 
       <section className="wrap club-story" aria-labelledby="why-heading">
         <div className="story-photo">
-          <img src="/boys-action.webp" alt="A boy in a red West Sac uniform dribbles past a defender" width="1200" height="675" loading="lazy" />
+          <img src="/boys-action.webp" srcSet="/boys-action-800.webp 800w, /boys-action.webp 1200w" sizes="(min-width: 768px) 50vw, 100vw" alt="A boy in a red West Sac uniform dribbles past a defender" width="1200" height="675" loading="lazy" />
         </div>
         <div className="story-copy">
           <h2 className="section-heading" id="why-heading">Why Families Choose WSFC</h2>
@@ -41,7 +37,7 @@ export default function HomePage() {
             compete alongside teammates from their community.
           </p>
           <p>
-            From U09 through U19, <Link to="/coaches">our coaches</Link> help
+            From U9 through U19, <Link to="/coaches">our coaches</Link> help
             players sharpen their technique, read the game and build character
             on and off the pitch.
           </p>
@@ -51,8 +47,8 @@ export default function HomePage() {
 
       <section className="wrap affiliations" aria-label="League affiliations">
         <h2>League affiliations</h2>
-        <img src="/us-club-soccer.webp" alt="US Club Soccer" loading="lazy" />
-        <img src="/norcal.webp" alt="NorCal Premier Soccer" loading="lazy" />
+        <img src="/us-club-soccer.webp" alt="US Club Soccer" width="300" height="126" loading="lazy" />
+        <img src="/norcal.webp" alt="NorCal Premier Soccer" width="549" height="675" loading="lazy" />
       </section>
     </>
   );

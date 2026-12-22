@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
+import Icon, { type IconName } from "../components/Icon";
 import PageHero from "../components/PageHero";
-import PageMeta from "../components/PageMeta";
 
 // Keep this content in code for next year, but toggle showDetails to false to hide it
 const showDetails = false;
@@ -8,7 +8,7 @@ const showDetails = false;
 const sessions = [
   {
     label: "Session One",
-    title: "U09 – U14",
+    title: "U9 – U14",
     chip: "YOUTH",
     chipClass: "bg-secondary/10 text-secondary",
     dates: "MAY 12 – 14, 2026",
@@ -24,7 +24,7 @@ const sessions = [
   },
 ];
 
-const prepItems = [
+const prepItems: { icon: IconName; title: string; body: string }[] = [
   {
     icon: "shield",
     title: "Mandatory Gear",
@@ -50,16 +50,11 @@ const prepItems = [
 export default function TryoutsPage() {
   return (
     <>
-      <PageMeta
-        title="Tryouts"
-        description="2026 West Sacramento FC tryout dates, session details, and preparation guide for boys and girls U09–U19."
-      />
-
       <PageHero
         title="Join Our Club"
         description={showDetails
-          ? "Girls and boys from U09 through U19. Two tryout windows — register early and come prepared to compete."
-          : "Competitive soccer program for boys and girls U09 through U19. Follow our coaching roster and team details for the active season."
+          ? "Girls and boys from U9 through U19. Two tryout windows — register early and come prepared to compete."
+          : "Competitive soccer program for boys and girls U9 through U19. Follow our coaching roster and team details for the active season."
         }
       >
         {showDetails && (
@@ -113,11 +108,11 @@ export default function TryoutsPage() {
                   </div>
                   <div className="grid gap-2.5">
                     <div className="flex items-center gap-3 text-on-surface-variant text-[0.875rem] font-medium">
-                      <span className="material-symbols-outlined text-primary text-[1.1rem] shrink-0">calendar_today</span>
+                      <Icon name="calendar_today" className="text-primary text-[1.1rem] shrink-0" />
                       {s.dates}
                     </div>
                     <div className="flex items-center gap-3 text-on-surface-variant text-[0.875rem] font-medium">
-                      <span className="material-symbols-outlined text-primary text-[1.1rem] shrink-0">schedule</span>
+                      <Icon name="schedule" className="text-primary text-[1.1rem] shrink-0" />
                       {s.time}
                     </div>
                   </div>
@@ -134,7 +129,7 @@ export default function TryoutsPage() {
               {/* U9–U12 card */}
               <div className="bg-surface-lowest rounded-2xl p-4 card-interactive">
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="material-symbols-outlined text-secondary text-[1.1rem]">sports_soccer</span>
+                  <Icon name="sports_soccer" className="text-secondary text-[1.1rem]" />
                   <span className="font-display font-bold text-lg">U9 – U12</span>
                   <span className="ml-auto text-[0.65rem] font-bold tracking-[0.08em] uppercase bg-secondary/10 text-secondary px-2 py-0.5 rounded-full">Girls &amp; Boys</span>
                 </div>
@@ -142,14 +137,14 @@ export default function TryoutsPage() {
                   <div className="bg-surface-low rounded-xl p-3">
                     <p className="m-0 text-[0.6rem] font-bold uppercase tracking-[0.08em] text-on-surface-variant mb-1">Dates</p>
                     <div className="flex items-center gap-1.5 text-[0.875rem] font-semibold">
-                      <span className="material-symbols-outlined text-primary text-[1rem]">calendar_today</span>
+                      <Icon name="calendar_today" className="text-primary text-[1rem]" />
                       May 12 – 14
                     </div>
                   </div>
                   <div className="bg-surface-low rounded-xl p-3">
                     <p className="m-0 text-[0.6rem] font-bold uppercase tracking-[0.08em] text-on-surface-variant mb-1">Time</p>
                     <div className="flex items-center gap-1.5 text-[0.875rem] font-semibold">
-                      <span className="material-symbols-outlined text-primary text-[1rem]">schedule</span>
+                      <Icon name="schedule" className="text-primary text-[1rem]" />
                       5:30 – 6:45 PM
                     </div>
                   </div>
@@ -158,7 +153,7 @@ export default function TryoutsPage() {
               {/* U13–U14 card */}
               <div className="bg-surface-lowest rounded-2xl p-4 card-interactive">
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="material-symbols-outlined text-secondary text-[1.1rem]">sports_soccer</span>
+                  <Icon name="sports_soccer" className="text-secondary text-[1.1rem]" />
                   <span className="font-display font-bold text-lg">U13 – U14</span>
                   <span className="ml-auto text-[0.65rem] font-bold tracking-[0.08em] uppercase bg-secondary/10 text-secondary px-2 py-0.5 rounded-full">Girls &amp; Boys</span>
                 </div>
@@ -166,14 +161,14 @@ export default function TryoutsPage() {
                   <div className="bg-surface-low rounded-xl p-3">
                     <p className="m-0 text-[0.6rem] font-bold uppercase tracking-[0.08em] text-on-surface-variant mb-1">Dates</p>
                     <div className="flex items-center gap-1.5 text-[0.875rem] font-semibold">
-                      <span className="material-symbols-outlined text-primary text-[1rem]">calendar_today</span>
+                      <Icon name="calendar_today" className="text-primary text-[1rem]" />
                       May 12 – 14
                     </div>
                   </div>
                   <div className="bg-surface-low rounded-xl p-3">
                     <p className="m-0 text-[0.6rem] font-bold uppercase tracking-[0.08em] text-on-surface-variant mb-1">Time</p>
                     <div className="flex items-center gap-1.5 text-[0.875rem] font-semibold">
-                      <span className="material-symbols-outlined text-primary text-[1rem]">schedule</span>
+                      <Icon name="schedule" className="text-primary text-[1rem]" />
                       6:45 – 8:00 PM
                     </div>
                   </div>
@@ -182,7 +177,7 @@ export default function TryoutsPage() {
               {/* U15–U19 Girls card */}
               <div className="bg-surface-lowest rounded-2xl p-4 card-interactive">
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="material-symbols-outlined text-secondary text-[1.1rem]">sports_soccer</span>
+                  <Icon name="sports_soccer" className="text-secondary text-[1.1rem]" />
                   <span className="font-display font-bold text-lg">U15 – U19</span>
                   <span className="ml-auto text-[0.65rem] font-bold tracking-[0.08em] uppercase bg-secondary/10 text-secondary px-2 py-0.5 rounded-full">Girls</span>
                 </div>
@@ -190,14 +185,14 @@ export default function TryoutsPage() {
                   <div className="bg-surface-low rounded-xl p-3">
                     <p className="m-0 text-[0.6rem] font-bold uppercase tracking-[0.08em] text-on-surface-variant mb-1">Dates</p>
                     <div className="flex items-center gap-1.5 text-[0.875rem] font-semibold">
-                      <span className="material-symbols-outlined text-primary text-[1rem]">calendar_today</span>
+                      <Icon name="calendar_today" className="text-primary text-[1rem]" />
                       May 19 – 21
                     </div>
                   </div>
                   <div className="bg-surface-low rounded-xl p-3">
                     <p className="m-0 text-[0.6rem] font-bold uppercase tracking-[0.08em] text-on-surface-variant mb-1">Time</p>
                     <div className="flex items-center gap-1.5 text-[0.875rem] font-semibold">
-                      <span className="material-symbols-outlined text-primary text-[1rem]">schedule</span>
+                      <Icon name="schedule" className="text-primary text-[1rem]" />
                       5:30 – 7:00 PM
                     </div>
                   </div>
@@ -206,7 +201,7 @@ export default function TryoutsPage() {
               {/* U15–U19 Boys card */}
               <div className="bg-surface-lowest rounded-2xl p-4 card-interactive">
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="material-symbols-outlined text-secondary text-[1.1rem]">sports_soccer</span>
+                  <Icon name="sports_soccer" className="text-secondary text-[1.1rem]" />
                   <span className="font-display font-bold text-lg">U15 – U19</span>
                   <span className="ml-auto text-[0.65rem] font-bold tracking-[0.08em] uppercase bg-secondary/10 text-secondary px-2 py-0.5 rounded-full">Boys</span>
                 </div>
@@ -214,14 +209,14 @@ export default function TryoutsPage() {
                   <div className="bg-surface-low rounded-xl p-3">
                     <p className="m-0 text-[0.6rem] font-bold uppercase tracking-[0.08em] text-on-surface-variant mb-1">Dates</p>
                     <div className="flex items-center gap-1.5 text-[0.875rem] font-semibold">
-                      <span className="material-symbols-outlined text-primary text-[1rem]">calendar_today</span>
+                      <Icon name="calendar_today" className="text-primary text-[1rem]" />
                       May 19 – 21
                     </div>
                   </div>
                   <div className="bg-surface-low rounded-xl p-3">
                     <p className="m-0 text-[0.6rem] font-bold uppercase tracking-[0.08em] text-on-surface-variant mb-1">Time</p>
                     <div className="flex items-center gap-1.5 text-[0.875rem] font-semibold">
-                      <span className="material-symbols-outlined text-primary text-[1rem]">schedule</span>
+                      <Icon name="schedule" className="text-primary text-[1rem]" />
                       6:30 – 8:00 PM
                     </div>
                   </div>
@@ -241,64 +236,64 @@ export default function TryoutsPage() {
             {/* U9–U12 row */}
             <div className="grid grid-cols-4 items-center px-5 py-4 border-b border-surface-highest/60 hover:bg-surface-low/30 transition-colors">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-secondary text-[1rem] shrink-0">sports_soccer</span>
+                <Icon name="sports_soccer" className="text-secondary text-[1rem] shrink-0" />
                 <span className="font-display font-bold text-[0.95rem]">U9 – U12</span>
               </div>
               <span className="text-[0.875rem] text-on-surface-variant font-medium">Girls &amp; Boys</span>
               <div className="flex items-center gap-2 text-[0.875rem] font-medium">
-                <span className="material-symbols-outlined text-primary text-[1rem] shrink-0">calendar_today</span>
+                <Icon name="calendar_today" className="text-primary text-[1rem] shrink-0" />
                 May 12 – 14
               </div>
               <div className="flex items-center gap-2 text-[0.875rem] font-medium">
-                <span className="material-symbols-outlined text-primary text-[1rem] shrink-0">schedule</span>
+                <Icon name="schedule" className="text-primary text-[1rem] shrink-0" />
                 5:30 PM – 6:45 PM
               </div>
             </div>
             {/* U13–U14 row */}
             <div className="grid grid-cols-4 items-center px-5 py-4 border-b border-surface-highest/60 hover:bg-surface-low/30 transition-colors">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-secondary text-[1rem] shrink-0">sports_soccer</span>
+                <Icon name="sports_soccer" className="text-secondary text-[1rem] shrink-0" />
                 <span className="font-display font-bold text-[0.95rem]">U13 – U14</span>
               </div>
               <span className="text-[0.875rem] text-on-surface-variant font-medium">Girls &amp; Boys</span>
               <div className="flex items-center gap-2 text-[0.875rem] font-medium">
-                <span className="material-symbols-outlined text-primary text-[1rem] shrink-0">calendar_today</span>
+                <Icon name="calendar_today" className="text-primary text-[1rem] shrink-0" />
                 May 12 – 14
               </div>
               <div className="flex items-center gap-2 text-[0.875rem] font-medium">
-                <span className="material-symbols-outlined text-primary text-[1rem] shrink-0">schedule</span>
+                <Icon name="schedule" className="text-primary text-[1rem] shrink-0" />
                 6:45 PM – 8:00 PM
               </div>
             </div>
             {/* U15–U19 Girls row */}
             <div className="grid grid-cols-4 items-center px-5 py-4 border-b border-surface-highest/60 hover:bg-surface-low/30 transition-colors">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-secondary text-[1rem] shrink-0">sports_soccer</span>
+                <Icon name="sports_soccer" className="text-secondary text-[1rem] shrink-0" />
                 <span className="font-display font-bold text-[0.95rem]">U15 – U19</span>
               </div>
               <span className="text-[0.875rem] text-on-surface-variant font-medium">Girls</span>
               <div className="flex items-center gap-2 text-[0.875rem] font-medium">
-                <span className="material-symbols-outlined text-primary text-[1rem] shrink-0">calendar_today</span>
+                <Icon name="calendar_today" className="text-primary text-[1rem] shrink-0" />
                 May 19 – 21
               </div>
               <div className="flex items-center gap-2 text-[0.875rem] font-medium">
-                <span className="material-symbols-outlined text-primary text-[1rem] shrink-0">schedule</span>
+                <Icon name="schedule" className="text-primary text-[1rem] shrink-0" />
                 5:30 PM – 7:00 PM
               </div>
             </div>
             {/* U15–U19 Boys row */}
             <div className="grid grid-cols-4 items-center px-5 py-4 hover:bg-surface-low/30 transition-colors">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-secondary text-[1rem] shrink-0">sports_soccer</span>
+                <Icon name="sports_soccer" className="text-secondary text-[1rem] shrink-0" />
                 <span className="font-display font-bold text-[0.95rem]">U15 – U19</span>
               </div>
               <span className="text-[0.875rem] text-on-surface-variant font-medium">Boys</span>
               <div className="flex items-center gap-2 text-[0.875rem] font-medium">
-                <span className="material-symbols-outlined text-primary text-[1rem] shrink-0">calendar_today</span>
+                <Icon name="calendar_today" className="text-primary text-[1rem] shrink-0" />
                 May 19 – 21
               </div>
               <div className="flex items-center gap-2 text-[0.875rem] font-medium">
-                <span className="material-symbols-outlined text-primary text-[1rem] shrink-0">schedule</span>
+                <Icon name="schedule" className="text-primary text-[1rem] shrink-0" />
                 6:30 PM – 8:00 PM
               </div>
             </div>
@@ -310,7 +305,7 @@ export default function TryoutsPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-semibold hover:underline"
             >
-              <span className="material-symbols-outlined text-[1rem]">open_in_new</span>
+              <Icon name="open_in_new" className="text-[1rem]" />
               View the US Club Soccer age group chart (2026–27)
             </a>
           </p>
@@ -322,7 +317,7 @@ export default function TryoutsPage() {
       <section aria-label="Tryout location" className="page-section">
         <h2 className="section-heading">Location</h2>
         <div className="panel p-5 flex items-center gap-4">
-          <span className="material-symbols-outlined text-secondary" aria-hidden="true">location_on</span>
+          <Icon name="location_on" className="text-secondary" />
           <div>
             <h3 className="mb-1 font-bold">Summerfield Park</h3>
             <p className="text-on-surface-variant">2950 Linden Rd, West Sacramento, CA 95691</p>
@@ -339,7 +334,7 @@ export default function TryoutsPage() {
               {prepItems.map((item) => (
                 <div key={item.title} className="flex items-start gap-4">
                   <div className="w-11 h-11 bg-surface-highest rounded-xl flex items-center justify-center shrink-0 border border-outline-variant">
-                    <span className="material-symbols-outlined text-primary text-[1.2rem]">{item.icon}</span>
+                    <Icon name={item.icon} className="text-primary text-[1.2rem]" />
                   </div>
                   <div>
                     <h4 className="m-0 mb-1 font-bold text-[0.9rem] text-on-surface">{item.title}</h4>
@@ -355,7 +350,7 @@ export default function TryoutsPage() {
       {/* Coaching staff link */}
       <section aria-label="Coaching staff" className="page-section">
         <h2 className="section-heading">Meet the Coaches</h2>
-        <Link to="/coaches" className="font-semibold hover:underline">View the full 2026/2027 coaching roster →</Link>
+        <Link to="/coaches" className="inline-flex items-center min-h-11 font-semibold hover:underline">View the full 2026/2027 coaching roster →</Link>
       </section>
     </>
   );

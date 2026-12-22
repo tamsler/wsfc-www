@@ -39,7 +39,12 @@ Structured data such as coach rosters and board members live in `src/data/`.
 The header menu and footer link to all club pages, including coaches, fees,
 fields and tryouts. Keep `showDetails` in `src/pages/TryoutsPage.tsx` off when registration
 is closed. The homepage photos (`public/girls-huddle.webp` and `public/boys-action.webp`)
-are AI-generated illustrations, not photographs of club members.
+are AI-generated illustrations, not photographs of club members. When replacing
+one, also replace its smaller copies (`-800` and `-1200`), which phones load.
+
+Page titles and descriptions live in `src/data/pageMeta.ts`. The build
+(`staticHead.ts`) writes an HTML file for each route from that list, so links
+shared in chat apps show the right title. `public/share.png` is the preview image.
 
 Code of Conduct and Fields are rendered as embedded Google Drive documents
 (configured in `src/data/driveDocs.ts`) with a fallback link that opens each

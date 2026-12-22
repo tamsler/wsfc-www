@@ -1,5 +1,4 @@
 import PageHero from "../components/PageHero";
-import PageMeta from "../components/PageMeta";
 
 const included = [
   "US Club Soccer player and coach membership fee",
@@ -21,10 +20,6 @@ const paymentPlan = [
 export default function FeesPage() {
   return (
     <>
-      <PageMeta
-        title="Fees"
-        description="Registration fee, payment plan, team fee expectations, and uniform kit details for the 2026/2027 season."
-      />
       <PageHero
         title="Program Fees"
         description="Registration, payment options, team costs and uniforms for the 2026/2027 competitive season."

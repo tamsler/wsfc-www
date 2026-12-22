@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
+import Icon from "../components/Icon";
 import PageHero from "../components/PageHero";
-import PageMeta from "../components/PageMeta";
 import { DRIVE_DOCS, buildDriveViewUrl } from "../data/driveDocs";
 
 type Detail = {
@@ -25,7 +25,7 @@ const meetingDetails: Detail[] = [
         className="inline-flex gap-2 items-center hover:underline"
       >
         WSFC Bylaws (adopted January 31, 2026)
-        <span className="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+        <Icon name="open_in_new" />
       </a>
     ),
   },
@@ -100,10 +100,6 @@ function DetailList({ items }: DetailListProps) {
 export default function AgmPage() {
   return (
     <>
-      <PageMeta
-        title="2027 AGM & Board Election"
-        description="West Sacramento FC 2027 Annual General Meeting and first Board of Directors election: meeting details, open seats, key dates, and who can vote."
-      />
       <PageHero
         title="2027 AGM & Board Election"
         description="Registered families, volunteer coaches, team managers, and supporters are invited to our 2027 Annual General Meeting and the Club's first Board of Directors election on Friday, February 26, 2027 at 7:00 PM."

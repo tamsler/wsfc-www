@@ -1,5 +1,6 @@
+import { Link } from "react-router-dom";
+import Icon from "../components/Icon";
 import PageHero from "../components/PageHero";
-import PageMeta from "../components/PageMeta";
 import { boardMembers, technicalStaff } from "../data/board";
 import { DRIVE_DOCS, buildDriveViewUrl } from "../data/driveDocs";
 
@@ -11,14 +12,28 @@ const directories = [
 export default function AboutPage() {
   return (
     <>
-      <PageMeta
-        title="About"
-        description="Learn about West Sacramento FC — our mission, values, and Board of Directors."
-      />
       <PageHero
         title="About Our Club"
         description="A community-driven club dedicated to player development, competitive soccer, and building lasting connections in West Sacramento."
       />
+
+      <section className="page-section" aria-labelledby="who-heading">
+        <h2 id="who-heading" className="section-heading">Who We Are</h2>
+        <div className="grid gap-3 max-w-prose leading-relaxed">
+          <p>
+            West Sacramento Futbol Club runs competitive soccer teams for girls
+            and boys U9 through U19. Players train close to home alongside
+            teammates from their community, and our teams are affiliated with US
+            Club Soccer and NorCal Premier Soccer.
+          </p>
+          <p>
+            Our core values are respect, accountability, dedication, integrity
+            and passion. They guide the{" "}
+            <Link to="/code-of-conduct" className="font-semibold underline">Code of Conduct</Link>{" "}
+            that every player, coach and family follows.
+          </p>
+        </div>
+      </section>
 
       <div className="page-section grid gap-8 md:grid-cols-2">
         {directories.map(({ title, members }) => (
@@ -41,16 +56,16 @@ export default function AboutPage() {
             href={buildDriveViewUrl(DRIVE_DOCS.bylaws.id)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex gap-2 items-center font-semibold hover:underline"
+            className="flex gap-2 items-center min-h-11 font-semibold hover:underline"
           >
             West Sacramento Futbol Club Bylaws
-            <span className="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+            <Icon name="open_in_new" />
           </a>
         </section>
 
         <section aria-label="Contact">
           <h2 className="section-heading">Contact</h2>
-          <a href="mailto:info@westsacramentofc.org" className="font-semibold hover:underline">
+          <a href="mailto:info@westsacramentofc.org" className="inline-flex items-center min-h-11 font-semibold hover:underline">
             info@westsacramentofc.org
           </a>
         </section>

@@ -13,30 +13,31 @@ current tokens and classes. This file covers the conventions around them.
 - `src/App.tsx`: routes, all rendered inside `SiteLayout`
 - `src/components/SiteLayout.tsx`: header, mobile menu, footer
 - `src/components/PageHero.tsx`: hero and `<h1>` for interior pages
-- `src/components/PageMeta.tsx`: document title, description, social tags
+- `src/components/Icon.tsx`: inline SVG icons
 - `src/pages/`: page components, with page-only content defined in the same file
-- `src/data/`: coaches, board members, Google Drive document IDs
+- `src/data/`: page titles, coaches, board members, Google Drive document IDs
 - `src/pages/DriveEmbedPage.tsx`: shared layout for embedded Drive documents
+- `staticHead.ts`: writes one HTML file per route so shared links show its title
 - `wrangler.toml`: serves `index.html` for client-side routes
 
 ## Adding a page
 
 1. Create `src/pages/FooPage.tsx` using the structure below.
 2. Add its `<Route>` to `src/App.tsx`, above the `*` route.
-3. Add it to `clubLinks` or `familyLinks` in `src/components/SiteLayout.tsx`.
+3. Add its title and description to `src/data/pageMeta.ts`. Without an entry the
+   page is titled "Page Not Found".
+4. Add it to `clubLinks` or `familyLinks` in `src/components/SiteLayout.tsx`.
    These feed the header, mobile menu and footer. Use `footerLabel` when the
    footer needs a longer label.
-4. Add the URL to `public/sitemap.xml`.
-5. Add the route to the lists in `README.md` and `CONTRIBUTING.md`.
+5. Add the URL to `public/sitemap.xml`.
+6. Add the route to the lists in `README.md` and `CONTRIBUTING.md`.
 
 ```tsx
 import PageHero from "../components/PageHero";
-import PageMeta from "../components/PageMeta";
 
 export default function FooPage() {
   return (
     <>
-      <PageMeta title="Foo" description="Short description for search engines." />
       <PageHero title="Foo" description="Short introduction for visitors." />
 
       <section aria-labelledby="details-heading" className="page-section">
@@ -75,8 +76,9 @@ as the Popover API behind the mobile menu, without fallbacks or polyfills.
 - Label each section with `aria-labelledby` or `aria-label`.
 - Use `<Link>` or `<NavLink>` for internal links.
 - Add `target="_blank" rel="noopener noreferrer"` to links that open a new tab.
-- Hide decorative icons from screen readers:
-  `<span className="material-symbols-outlined" aria-hidden="true">open_in_new</span>`
+- Use `<Icon name="open_in_new" />` for icons. It is hidden from screen readers,
+  so keep a text label beside it. Add new shapes to `Icon.tsx`, not an icon font.
+- Make links and buttons at least 44px tall on phones, except links in a sentence.
 
 ## Content
 

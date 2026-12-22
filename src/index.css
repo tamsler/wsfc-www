@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Anton";
+  font-display: swap;
+  src: url("./assets/fonts/anton-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/inter-latin.woff2") format("woff2");
+}
+
 @theme inline {
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
@@ -62,12 +75,14 @@
   .hero :focus-visible, footer :focus-visible { outline-color: var(--white); }
 }
 
-.material-symbols-outlined {
-  font-family: "Material Symbols Outlined";
-  line-height: 1;
-  display: inline-block;
-  font-size: 1.3rem;
-  user-select: none;
+@layer components {
+  .icon {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    font-size: 1.3rem;
+    fill: currentColor;
+  }
 }
 
 .wrap, .page-width, .page-section {
@@ -126,8 +141,8 @@ main {
 .club-mark span span {
   display: block;
   margin-top: 0.24rem;
-  font: 800 0.56em/1 var(--font-sans);
-  letter-spacing: 0.3em;
+  font: 800 0.7em/1 var(--font-sans);
+  letter-spacing: 0.12em;
   color: var(--primary);
 }
 
@@ -167,20 +182,31 @@ main {
 }
 
 #site-menu {
-  inset: var(--header) 0 auto;
+  inset: var(--header) 0 0;
   margin: 0;
-  padding-inline: var(--gutter);
+  padding: 0;
   width: 100%;
-  max-height: calc(100dvh - var(--header));
+  height: auto;
   overflow-y: auto;
-  background: var(--paper);
-  color: var(--ink);
+  overscroll-behavior: contain;
+  /* The menu covers the page itself, because taps pass through ::backdrop */
+  background: rgb(var(--hero-ink) / 50%);
   border: none;
+}
+
+.menu-panel {
+  padding-inline: var(--gutter);
+  background: var(--paper);
   border-bottom: var(--rule) solid var(--red);
 }
 
-#site-menu .nav-link { padding-block: 1rem; border-top: 1px solid var(--line); }
-#site-menu::backdrop { top: var(--header); background: rgb(var(--hero-ink) / 50%); }
+.menu-panel .nav-link { padding-block: 1rem; border-top: 1px solid var(--line); }
+
+/* Two columns keep every link in view on a phone held sideways */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .menu-panel { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+  .menu-panel .nav-link { padding-block: 0.75rem; }
+}
 
 .site-footer {
   background: var(--navy);
@@ -201,7 +227,8 @@ main {
 }
 
 .footer-columns > :is(.club-mark, div) { grid-column: 1 / -1; }
-.footer-columns > :is(nav, div) { display: grid; gap: 0.625rem; font-size: 0.9375rem; color: var(--footer-text); }
+.footer-columns > :is(nav, div) { display: grid; font-size: 0.9375rem; color: var(--footer-text); }
+.footer-columns :is(nav, div) a { display: flex; align-items: center; min-height: 2.75rem; }
 .footer-columns h2 {
   color: var(--white);
   font: 400 1.25rem/1.2 var(--font-display);
@@ -247,18 +274,20 @@ main {
 
 .btn-surface { color: var(--primary); }
 .btn-surface:hover, .btn-hero-ghost:hover { text-decoration: none; }
-.btn-hero-primary span, .story-link span { font-size: 1.3rem; line-height: 1; }
+.story-link span { font-size: 1.3rem; line-height: 1; }
 
 /* Hero */
 .hero {
-  --shade: linear-gradient(90deg, rgb(var(--hero-ink) / 96%), rgb(var(--hero-ink) / 62%));
-  background: var(--shade), url("/hero.webp") center 70% / cover;
+  background:
+    linear-gradient(105deg, transparent 68%, rgb(from var(--secondary) r g b / 35%) 68.1%)
+    var(--navy);
   color: var(--white);
   padding-block: clamp(2rem, 4vw, 3.5rem);
 }
 
 .home-hero {
-  --photo-height: min(56.25vw, 23rem);
+  /* Shorter on small screens so the buttons stay in the first view */
+  --photo-height: min(56.25vw, 23rem, max(8rem, 100svh - 29.5rem));
   --photo-cut: polygon(0 0, 100% 0, 100% 90%, 0 100%);
   position: relative;
   isolation: isolate;
@@ -289,8 +318,8 @@ main {
   align-items: center;
   gap: 0.8rem;
   font-weight: 800;
-  font-size: clamp(0.625rem, 1vw, 0.8125rem);
-  letter-spacing: 0.15em;
+  font-size: clamp(0.75rem, 1vw, 0.8125rem);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -349,7 +378,8 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  margin-top: 1.5rem;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
   font-weight: 800;
   font-size: 0.875rem;
   letter-spacing: 0.04em;
@@ -375,7 +405,7 @@ main {
   text-transform: uppercase;
 }
 
-.affiliations img { height: 4.5rem; }
+.affiliations img { height: 4.5rem; width: auto; }
 
 .section-heading {
   font: 400 clamp(1.75rem, 3vw, 2.5rem)/1.2 var(--font-display);
@@ -469,8 +499,10 @@ main {
 @media (min-width: 768px) {
   :root { --header: 5.75rem; }
   .club-mark img { height: 4rem; }
-  .hero {
-    --shade: linear-gradient(90deg, rgb(var(--hero-ink) / 97%), rgb(var(--hero-ink) / 80%) 48%, rgb(var(--hero-ink) / 12%));
+  .hero:not(.home-hero) {
+    background:
+      linear-gradient(105deg, transparent 76%, var(--red) 76.05% 77%, rgb(from var(--secondary) r g b / 35%) 77.05%)
+      var(--navy);
   }
   .home-hero {
     --photo-height: 100%;
@@ -490,14 +522,14 @@ main {
     justify-content: space-between;
   }
   .footer-columns > :is(.club-mark, div) { grid-column: auto; }
+  .footer-columns :is(nav, div) a { min-height: 2rem; }
 }
 
 @media (min-width: 1080px) {
   .menu-toggle, #site-menu { display: none; }
   .desktop-nav { display: flex; height: 100%; gap: clamp(1rem, 2vw, 2rem); }
   .desktop-nav .nav-link { position: relative; font-size: clamp(0.72rem, 1vw, 0.875rem); }
-  .contact-link { gap: 0.3rem; }
-  .contact-link span { font-size: 1.2rem; }
+  .contact-link { gap: 0.4rem; }
   .desktop-nav .active::after {
     content: "";
     position: absolute;

@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import PageMeta from "./components/PageMeta";
 import ScrollToTop from "./components/ScrollToTop";
 import SiteLayout from "./components/SiteLayout";
 import AboutPage from "./pages/AboutPage";
@@ -14,6 +15,7 @@ import TryoutsPage from "./pages/TryoutsPage";
 export default function App() {
   return (
     <SiteLayout>
+      <PageMeta />
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />

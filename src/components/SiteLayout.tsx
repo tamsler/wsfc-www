@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import Icon from "./Icon";
 
 const clubLinks = [
   { to: "/", label: "Home" },
@@ -20,7 +21,7 @@ const navItems = [...clubLinks, ...familyLinks];
 function ClubMark() {
   return (
     <Link to="/" className="club-mark">
-      <img src="/wsfc.webp" alt="" />
+      <img src="/wsfc-192.webp" alt="" width="172" height="192" />
       <span>West Sacramento <span>Futbol Club</span></span>
     </Link>
   );
@@ -52,7 +53,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
         </NavLink>
       ))}
       <a className="nav-link contact-link" href="mailto:info@westsacramentofc.org">
-        Contact Us <span aria-hidden="true">↗</span>
+        Email Us <Icon name="mail" />
       </a>
     </>
   );
@@ -75,7 +76,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
             popover="auto"
             onClick={(event) => event.currentTarget.hidePopover()}
           >
-            {links}
+            <div className="menu-panel">{links}</div>
           </nav>
         </div>
       </header>
@@ -101,10 +102,10 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
             <div>
               <h2>Contact Us</h2>
               <a href="mailto:info@westsacramentofc.org">info@westsacramentofc.org</a>
-              <a href="mailto:doc@westsacramentofc.org">Director of Coaching</a>
+              <a href="mailto:doc@westsacramentofc.org">Email our Director of Coaching</a>
             </div>
           </div>
-          <p>&copy; 2026 West Sacramento Futbol Club</p>
+          <p>&copy; {new Date().getFullYear()} West Sacramento Futbol Club</p>
         </div>
       </footer>
     </>

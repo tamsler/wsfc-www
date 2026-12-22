@@ -18,6 +18,24 @@ Read `.claude/skills/wsfc-www/SKILL.md` before changing pages, navigation,
 styles or club data. `README.md` covers the content model, and
 `CONTRIBUTING.md` has the pull request checklist.
 
+## GitHub access
+
+Use the `tamsler` GitHub account for this repository. The machine may default to
+another account, which cannot push here.
+
+- Run `gh` as `GH_TOKEN=$(gh auth token --user tamsler) gh ...`. Do not run
+  `gh auth switch`, because it affects other repositories.
+- Before pushing, check that this prints `username=tamsler`:
+  `printf 'protocol=https\nhost=github.com\n\n' | git credential fill | grep ^username`
+- If it does not, as in a fresh clone, set the account for this repository only:
+
+```bash
+git config --local --add credential.https://github.com.helper ''
+git config --local --add credential.https://github.com.helper '!f() { test "$1" = get && echo username=tamsler && echo "password=$(gh auth token --user tamsler)"; }; f'
+```
+
+Never print a token or commit one.
+
 ## Deployment
 
 | Environment | Worker | Branch | Command |
@@ -42,3 +60,5 @@ Cloudflare Workers Builds, so treat a push to `main` as a production deployment.
 `develop` builds use `cf`. `main` builds still run Wrangler and read
 `wrangler.toml`, whose `name` differs between the two branches. Keep each
 branch's own value when merging, and keep the file until `main` builds use `cf`.
+
+To move production to `cf`, follow `docs/production-cf-cutover.md`.

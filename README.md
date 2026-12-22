@@ -85,7 +85,8 @@ build and deploy commands are set on each Worker in Cloudflare:
 
 Production and preview builds still read `wrangler.toml`. Its `name` value
 differs between `develop` and `main`, so keep each branch's own value when
-merging. Delete the file once those builds use `cf` too.
+merging. To move them to `cf` and delete the file, follow the
+[production cutover playbook](docs/production-cf-cutover.md).
 
 ### Manual
 

@@ -13,6 +13,7 @@ current tokens and classes. This file covers the conventions around them.
 - `src/App.tsx`: routes, all rendered inside `SiteLayout`
 - `src/components/SiteLayout.tsx`: header, mobile menu, footer
 - `src/components/PageHero.tsx`: hero and `<h1>` for interior pages
+- `src/components/DetailList.tsx`: ruled rows of terms and details
 - `src/components/Icon.tsx`: inline SVG icons
 - `src/pages/`: page components, with page-only content defined in the same file
 - `src/data/`: page titles, coaches, board members, Google Drive document IDs
@@ -86,6 +87,8 @@ as the Popover API behind the mobile menu, without fallbacks or polyfills.
   "To be announced".
 - `showDetails` in `src/pages/TryoutsPage.tsx` controls the tryout sessions and
   registration link. Update the dates and link before turning it on.
+  `showSchedule` controls the time slots and age group chart. Update both before
+  turning it on.
 - The homepage photos are AI-generated. Do not describe them as club members.
 
 ## Before finishing

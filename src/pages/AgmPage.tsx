@@ -1,12 +1,7 @@
-import type { ReactNode } from "react";
+import DetailList, { type Detail } from "../components/DetailList";
 import Icon from "../components/Icon";
 import PageHero from "../components/PageHero";
 import { DRIVE_DOCS, buildDriveViewUrl } from "../data/driveDocs";
-
-type Detail = {
-  term: string;
-  body: ReactNode;
-};
 
 // Replace the "To be announced" entries once the venue and Zoom link are confirmed
 const meetingDetails: Detail[] = [
@@ -79,23 +74,6 @@ const votingRules: Detail[] = [
     body: "Members who qualify under more than one category still have only one vote. Proxy voting is prohibited.",
   },
 ];
-
-type DetailListProps = {
-  items: Detail[];
-};
-
-function DetailList({ items }: DetailListProps) {
-  return (
-    <dl className="panel divide-y divide-outline-variant">
-      {items.map(({ term, body }) => (
-        <div key={term} className="py-4 grid gap-1 sm:grid-cols-[1fr_2fr] sm:gap-6">
-          <dt className="font-bold">{term}</dt>
-          <dd className="leading-relaxed">{body}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
 
 export default function AgmPage() {
   return (

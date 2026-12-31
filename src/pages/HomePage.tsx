@@ -19,9 +19,6 @@ export default function HomePage() {
             <a className="btn-hero-primary" href="mailto:doc@westsacramentofc.org">
               Ask About Joining <Icon name="mail" />
             </a>
-            <Link className="btn-hero-ghost" to="/tryouts">
-              Tryout Info
-            </Link>
           </div>
         </div>
       </section>

@@ -33,7 +33,7 @@ function renderHead(path: string) {
 }
 
 // Chat apps and social sites read a page's HTML without running its JavaScript.
-// This writes one HTML file per route, such as agm.html, with its own tags.
+// This writes one HTML file per route, such as fees.html, with its own tags.
 export function staticHead(): Plugin {
   return {
     name: "static-head",

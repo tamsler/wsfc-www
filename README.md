@@ -19,12 +19,10 @@ The site supports current evergreen browsers (Chrome, Edge, Firefox and Safari).
 ## Routes
 
 - /
-- /tryouts
 - /fees
 - /coaches
 - /code-of-conduct
 - /about
-- /agm
 - /fields
 
 Legacy compatibility redirect:
@@ -36,9 +34,10 @@ Legacy compatibility redirect:
 Page content is defined directly in TypeScript page components under `src/pages/`.
 Structured data such as coach rosters and board members live in `src/data/`.
 
-The header menu and footer link to all club pages, including coaches, fees,
-fields and tryouts. Keep `showDetails` in `src/pages/TryoutsPage.tsx` off when registration
-is closed. The homepage photos (`public/girls-huddle.webp` and `public/boys-action.webp`)
+The header menu and footer link to all published pages. The tryouts and AGM pages
+(`src/pages/TryoutsPage.tsx` and `src/pages/AgmPage.tsx`) are unpublished until
+January 2027. Once tryouts are back, turn `showDetails` in `TryoutsPage.tsx` off
+when registration is closed. The homepage photos (`public/girls-huddle.webp` and `public/boys-action.webp`)
 are AI-generated illustrations, not photographs of club members. When replacing
 one, also replace its smaller copies (`-800` and `-1200`), which phones load.
 

@@ -30,12 +30,10 @@ Thanks for contributing to the West Sacramento Futbol Club website.
 - Coaches, board members and Google Drive document IDs live in `src/data`
 - Keep route structure aligned with:
   - `/`
-  - `/tryouts`
   - `/fees`
   - `/coaches`
   - `/code-of-conduct`
   - `/about`
-  - `/agm`
   - `/fields`
 
 ## Pull Request Checklist

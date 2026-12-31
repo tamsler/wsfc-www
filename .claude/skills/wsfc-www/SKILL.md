@@ -89,6 +89,10 @@ as the Popover API behind the mobile menu, without fallbacks or polyfills.
   registration link. Update the dates and link before turning it on.
   `showSchedule` controls the time slots and age group chart. Update both before
   turning it on.
+- `src/pages/TryoutsPage.tsx` and `src/pages/AgmPage.tsx` are unpublished on
+  purpose until January 2027, so nothing imports them. To publish them, follow
+  "Adding a page" from step 2. For tryouts, also restore the "Tryout Info"
+  button on the homepage, and check that the Byga registration form is open.
 - The homepage photos are AI-generated. Do not describe them as club members.
 
 ## Before finishing

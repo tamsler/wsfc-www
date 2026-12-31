@@ -11,7 +11,7 @@ type MetaEntry = {
 export const pageMeta: Partial<Record<string, MetaEntry>> = {
   "/": {
     title: SITE_NAME,
-    description: "Competitive youth soccer in West Sacramento for girls and boys U9 through U19. Coaches, fees, fields, tryouts and club information.",
+    description: "Competitive youth soccer in West Sacramento for girls and boys U9 through U19. Coaches, fees, fields and club information.",
   },
   "/about": {
     title: `About | ${SITE_NAME}`,
@@ -20,14 +20,6 @@ export const pageMeta: Partial<Record<string, MetaEntry>> = {
   "/coaches": {
     title: `Coaches | ${SITE_NAME}`,
     description: "2026/2027 season coaching roster for West Sacramento FC competitive teams.",
-  },
-  "/agm": {
-    title: `2027 AGM & Board Election | ${SITE_NAME}`,
-    description: "West Sacramento FC 2027 Annual General Meeting and first Board of Directors election: meeting details, open seats, key dates, and who can vote.",
-  },
-  "/tryouts": {
-    title: `Tryouts | ${SITE_NAME}`,
-    description: "West Sacramento FC tryout dates and registration for the 2027/2028 season, for boys and girls U9 through U19.",
   },
   "/fees": {
     title: `Fees | ${SITE_NAME}`,

@@ -2,15 +2,19 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Icon from "./Icon";
 
-const clubLinks = [
+type NavItem = {
+  to: string;
+  label: string;
+  footerLabel?: string;
+};
+
+const clubLinks: NavItem[] = [
   { to: "/", label: "Home" },
   { to: "/about", label: "Our Club" },
   { to: "/coaches", label: "Coaches" },
-  { to: "/agm", label: "AGM", footerLabel: "AGM & Election" },
 ];
 
-const familyLinks = [
-  { to: "/tryouts", label: "Tryouts" },
+const familyLinks: NavItem[] = [
   { to: "/fees", label: "Fees", footerLabel: "Program Fees" },
   { to: "/fields", label: "Fields", footerLabel: "Field Locations" },
   { to: "/code-of-conduct", label: "Code of Conduct" },
